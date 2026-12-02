@@ -1590,4 +1590,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get webLoadFailed => 'Seite konnte nicht geladen werden';
+
+  @override
+  String get permissionRationaleTitle => 'Berechtigung erforderlich';
+
+  @override
+  String get permissionRationaleLocationBody =>
+      'Tool Box verwendet deinen Standort, um Richtung, Koordinaten und Höhe auf dem Kompass anzuzeigen und die Ortszeit in der Weltuhr zu zeigen. Dein Standort bleibt auf deinem Gerät und wird nie hochgeladen.';
+
+  @override
+  String get permissionRationaleMicrophoneBody =>
+      'Tool Box verwendet das Mikrofon, um den Umgebungsschallpegel in Dezibel zu messen. Audio wird nur auf deinem Gerät verarbeitet und nie aufgenommen oder hochgeladen.';
+
+  @override
+  String get permissionRationaleCameraBody =>
+      'Tool Box verwendet den Kamerablitz, um die Taschenlampe ein- und auszuschalten. Es werden keine Fotos oder Videos aufgenommen.';
+
+  @override
+  String get permissionRationaleContinue => 'Fortfahren';
+
+  @override
+  String get permissionRationaleNotNow => 'Später';
 }

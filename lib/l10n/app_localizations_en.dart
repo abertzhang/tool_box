@@ -1581,4 +1581,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webLoadFailed => 'Failed to load the page';
+
+  @override
+  String get permissionRationaleTitle => 'Permission needed';
+
+  @override
+  String get permissionRationaleLocationBody =>
+      'Tool Box uses your location to show your heading, coordinates and altitude on the compass, and to display local time for your area. Your location stays on your device and is never uploaded.';
+
+  @override
+  String get permissionRationaleMicrophoneBody =>
+      'Tool Box uses the microphone to measure the ambient sound level in decibels. Audio is processed on your device and is never recorded or uploaded.';
+
+  @override
+  String get permissionRationaleCameraBody =>
+      'Tool Box uses the camera flash to turn the flashlight on and off. No photos or videos are taken.';
+
+  @override
+  String get permissionRationaleContinue => 'Continue';
+
+  @override
+  String get permissionRationaleNotNow => 'Not now';
 }

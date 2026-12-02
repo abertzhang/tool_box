@@ -599,5 +599,29 @@
   "webLoadFailed": "Failed to load the page",
   "@webLoadFailed": {
     "description": "webLoadFailed"
+  },
+  "permissionRationaleTitle": "Permission needed",
+  "@permissionRationaleTitle": {
+    "description": "permissionRationaleTitle（权限前置说明框文案）"
+  },
+  "permissionRationaleLocationBody": "Tool Box uses your location to show your heading, coordinates and altitude on the compass, and to display local time for your area. Your location stays on your device and is never uploaded.",
+  "@permissionRationaleLocationBody": {
+    "description": "permissionRationaleLocationBody（权限前置说明框文案）"
+  },
+  "permissionRationaleMicrophoneBody": "Tool Box uses the microphone to measure the ambient sound level in decibels. Audio is processed on your device and is never recorded or uploaded.",
+  "@permissionRationaleMicrophoneBody": {
+    "description": "permissionRationaleMicrophoneBody（权限前置说明框文案）"
+  },
+  "permissionRationaleCameraBody": "Tool Box uses the camera flash to turn the flashlight on and off. No photos or videos are taken.",
+  "@permissionRationaleCameraBody": {
+    "description": "permissionRationaleCameraBody（权限前置说明框文案）"
+  },
+  "permissionRationaleContinue": "Continue",
+  "@permissionRationaleContinue": {
+    "description": "permissionRationaleContinue（权限前置说明框文案）"
+  },
+  "permissionRationaleNotNow": "Not now",
+  "@permissionRationaleNotNow": {
+    "description": "permissionRationaleNotNow（权限前置说明框文案）"
   }
 }

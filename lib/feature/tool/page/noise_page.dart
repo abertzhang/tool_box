@@ -24,6 +24,7 @@ import 'dart:math' as math;
 import 'dart:io'; // Platform.isIOS（iOS 权限只能通过设置页挽回）
 
 import 'package:flutter/material.dart';
+import 'package:tool_box/common/dialog/permission_rationale_dialog.dart';
 import 'package:flutter/services.dart'; // Clipboard 剪贴板
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -159,6 +160,19 @@ class _NoisePageState extends ConsumerState<NoisePage>
       _startListening();
       return;
     }
+    // 系统授权框之前先弹 App 内说明：告知麦克风用途、声音不上传，
+    // 由用户决定是否继续（Apple 5.1.1(iv) Next Steps）。
+    // 点「暂不」直接返回，不申请权限、也不跳设置页。
+    if (!mounted) return;
+    final bool proceed = await showPermissionRationaleDialog(
+      context,
+      kind: PermissionRationaleKind.microphone,
+    );
+    if (!mounted) return;
+    if (!proceed) {
+      // 点「暂不」没有产生权限申请动作，按 _logMicPermission 的口径不上报埋点。
+      return;
+    }
     status = await Permission.microphone.request();
     if (!mounted) return;
     // iOS 上「申请后仍未授权」= 系统框已弹过且被拒，只能去设置页挽回。
@@ -181,11 +195,9 @@ class _NoisePageState extends ConsumerState<NoisePage>
       _micDenied = !needsSettings;
       _micPermanentlyDenied = needsSettings;
     });
-    // iOS 拒绝后直接把系统设置页拉起来：既然系统授权框不会再弹，这是唯一
-    // 能继续的路径，帮用户省一次点击。Android 保持停在引导卡（它还能再弹框）。
-    // ⚠️ openAppSettings() 只是拉起设置页就返回，结果由 didChangeAppLifecycleState
-    //    在用户切回 App 时复查。
-    if (needsSettings) await _openMicSettings();
+    // 被拒后一律停在引导卡：主按钮切成「打开设置」，等用户主动点击才跳转。
+    // ⚠️ 不得在用户拒绝后自动送其进系统设置（Guideline 5.1.1(iv)）——
+    //    App 需要尊重用户对个人数据的决定，不做二次施压。
   }
 
   /// 上报麦克风权限申请结果。
@@ -225,7 +237,17 @@ class _NoisePageState extends ConsumerState<NoisePage>
       await _openMicSettings();
       return;
     }
-    // 普通拒绝分支：重新申请。
+    // 普通拒绝分支：同样先弹说明框，用户点「继续」才重新申请。
+    if (!mounted) return;
+    final bool proceed = await showPermissionRationaleDialog(
+      context,
+      kind: PermissionRationaleKind.microphone,
+    );
+    if (!mounted) return;
+    if (!proceed) {
+      // 点「暂不」没有产生权限申请动作，按 _logMicPermission 的口径不上报埋点。
+      return;
+    }
     final PermissionStatus status = await Permission.microphone.request();
     if (!mounted) return;
     // 同 [_requestMicOnEnter]：iOS 下只要仍未授权就是「只能去设置」。
@@ -248,8 +270,8 @@ class _NoisePageState extends ConsumerState<NoisePage>
       _micDenied = !needsSettings;
       _micPermanentlyDenied = needsSettings;
     });
-    // iOS：直接拉起系统设置（重试已无意义），Android 停在引导卡等用户再点。
-    if (needsSettings) await _openMicSettings();
+    // 重试仍被拒：同样只切换引导卡按钮，不自动跳转（Guideline 5.1.1(iv)），
+    // 是否前往系统设置完全由用户下一次点击决定。
   }
 
   /// 打开系统设置页，让用户手动开启麦克风权限。

@@ -1555,4 +1555,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get webLoadFailed => 'ページを読み込めませんでした';
+
+  @override
+  String get permissionRationaleTitle => '権限が必要です';
+
+  @override
+  String get permissionRationaleLocationBody =>
+      'Tool Box は、コンパスに方位・座標・高度を表示し、世界時計でお住まいの地域の現地時刻を表示するために位置情報を使用します。位置情報はデバイス内にのみ保存され、アップロードされることはありません。';
+
+  @override
+  String get permissionRationaleMicrophoneBody =>
+      'Tool Box は、周囲の騒音レベルをデシベルで測定するためにマイクを使用します。音声はデバイス内で処理され、録音・アップロードされることはありません。';
+
+  @override
+  String get permissionRationaleCameraBody =>
+      'Tool Box は、懐中電灯のオン・オフにカメラのフラッシュを使用します。写真や動画は撮影しません。';
+
+  @override
+  String get permissionRationaleContinue => '続ける';
+
+  @override
+  String get permissionRationaleNotNow => '今はしない';
 }

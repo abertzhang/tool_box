@@ -581,5 +581,11 @@
   "webLoadFailed": "页面加载失败",
   "@webLoadFailed": {
     "description": "webLoadFailed"
-  }
+  },
+  "permissionRationaleTitle": "需要权限",
+  "permissionRationaleLocationBody": "Tool Box 使用你的位置在指南针上显示方位、坐标和海拔，并在世界时钟里显示你所在地区的本地时间。位置信息仅保存在本机，不会上传。",
+  "permissionRationaleMicrophoneBody": "Tool Box 使用麦克风测量环境噪音的分贝值。声音仅在本机处理，不会录音或上传。",
+  "permissionRationaleCameraBody": "Tool Box 使用相机闪光灯来开关手电筒。不会拍照或录像。",
+  "permissionRationaleContinue": "继续",
+  "permissionRationaleNotNow": "暂不"
 }

@@ -599,5 +599,11 @@
   "webLoadFailed": "ページを読み込めませんでした",
   "@webLoadFailed": {
     "description": "webLoadFailed"
-  }
+  },
+  "permissionRationaleTitle": "権限が必要です",
+  "permissionRationaleLocationBody": "Tool Box は、コンパスに方位・座標・高度を表示し、世界時計でお住まいの地域の現地時刻を表示するために位置情報を使用します。位置情報はデバイス内にのみ保存され、アップロードされることはありません。",
+  "permissionRationaleMicrophoneBody": "Tool Box は、周囲の騒音レベルをデシベルで測定するためにマイクを使用します。音声はデバイス内で処理され、録音・アップロードされることはありません。",
+  "permissionRationaleCameraBody": "Tool Box は、懐中電灯のオン・オフにカメラのフラッシュを使用します。写真や動画は撮影しません。",
+  "permissionRationaleContinue": "続ける",
+  "permissionRationaleNotNow": "今はしない"
 }

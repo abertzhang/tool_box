@@ -31,6 +31,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:geolocator/geolocator.dart';
 
+import 'package:tool_box/common/dialog/permission_rationale_dialog.dart';
 import 'package:tool_box/common/provider/theme/app_palette.dart';
 import 'package:tool_box/l10n/app_localizations.dart';
 
@@ -373,8 +374,14 @@ class _WorldClockPageState extends State<WorldClockPage> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _onTick());
-    // 定位是纯异步操作、不依赖 inherit（无 context 读取），可直接在 initState 发起。
-    unawaited(_locate());
+    // 定位延到首帧之后：现在 [_locate] 可能弹 App 内权限说明框（showDialog），
+    // initState 阶段 Overlay 尚未挂载，此时弹框会失败或闪退。
+    // 350ms 同时覆盖路由转场动画，避免弹框与转场抢帧。
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+      if (!mounted) return;
+      await _locate();
+    });
   }
 
   /// 定时回调：mounted 守卫避免组件已卸载后仍触发 setState。
@@ -399,6 +406,19 @@ class _WorldClockPageState extends State<WorldClockPage> {
       LocationPermission perm = await Geolocator.checkPermission();
       // 只有「从未决定 / 普通拒绝」时系统才会真的弹框；重复进页安全不骚扰。
       if (perm == LocationPermission.denied) {
+        // 系统授权框之前先弹 App 内说明（与指南针页同口径）。
+        // 世界时钟里定位只是「显示你所在地区时间」的增强项，用户点「暂不」
+        // 后直接降级为本机时间，不申请权限、也不跳设置页。
+        if (!mounted) return;
+        final bool proceed = await showPermissionRationaleDialog(
+          context,
+          kind: PermissionRationaleKind.location,
+        );
+        if (!mounted) return;
+        if (!proceed) {
+          if (mounted) setState(() => _placeState = _PlaceState.failed);
+          return;
+        }
         perm = await Geolocator.requestPermission();
       }
       final bool granted =

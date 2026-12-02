@@ -3102,6 +3102,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to load the page'**
   String get webLoadFailed;
+
+  /// permissionRationaleTitle（权限前置说明框文案）
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed'**
+  String get permissionRationaleTitle;
+
+  /// permissionRationaleLocationBody（权限前置说明框文案）
+  ///
+  /// In en, this message translates to:
+  /// **'Tool Box uses your location to show your heading, coordinates and altitude on the compass, and to display local time for your area. Your location stays on your device and is never uploaded.'**
+  String get permissionRationaleLocationBody;
+
+  /// permissionRationaleMicrophoneBody（权限前置说明框文案）
+  ///
+  /// In en, this message translates to:
+  /// **'Tool Box uses the microphone to measure the ambient sound level in decibels. Audio is processed on your device and is never recorded or uploaded.'**
+  String get permissionRationaleMicrophoneBody;
+
+  /// permissionRationaleCameraBody（权限前置说明框文案）
+  ///
+  /// In en, this message translates to:
+  /// **'Tool Box uses the camera flash to turn the flashlight on and off. No photos or videos are taken.'**
+  String get permissionRationaleCameraBody;
+
+  /// permissionRationaleContinue（权限前置说明框文案）
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permissionRationaleContinue;
+
+  /// permissionRationaleNotNow（权限前置说明框文案）
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get permissionRationaleNotNow;
 }
 
 class _AppLocalizationsDelegate

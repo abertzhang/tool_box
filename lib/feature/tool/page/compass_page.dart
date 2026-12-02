@@ -39,6 +39,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:tool_box/common/dialog/permission_rationale_dialog.dart';
 // Ticker 单独import：它住在 scheduler 库，不在 material / widgets 的导出链上。
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -386,6 +387,19 @@ class _CompassPageState extends ConsumerState<CompassPage>
       // 只有「从未决定 / 普通拒绝」时系统才会真的弹框；已授权 / 已永久拒绝都不会再弹，
       // 重复进页是安全的（不会骚扰用户）。
       if (perm == LocationPermission.denied) {
+        // 系统授权框之前先弹 App 内说明：告知定位用途，由用户决定是否继续。
+        // Apple 5.1.1(iv) 明确要求「在请求出现前提供更多信息说明用途」；
+        // 点「暂不」直接返回，不申请权限、也不跳设置页。
+        if (!mounted) return;
+        final bool proceed = await showPermissionRationaleDialog(
+          context,
+          kind: PermissionRationaleKind.location,
+        );
+        if (!mounted) return;
+        if (!proceed) {
+          _logPermission('rationale declined -> skip request');
+          return;
+        }
         perm = await Geolocator.requestPermission();
         _logPermission('requestPermission=${perm.name}');
       }
@@ -399,18 +413,12 @@ class _CompassPageState extends ConsumerState<CompassPage>
         serviceEnabled: true,
         status: perm.name,
       );
-      // 用户拒绝 → 自动打开系统设置页（2026-09-10 按用户口径改为直跳），
-      // 同时保留页内引导条兜底（openAppSettings 失败 / 平台不支持时仍可见）。
-      // 返回页面后由 WidgetsBindingObserver 的 resumed 回调重新检查权限并自动撤条。
+      // 用户拒绝后不自动跳转系统设置（Guideline 5.1.1(iv)）：尊重用户的决定，
+      // 只在页内显示原因说明与「打开设置」文字按钮，由用户主动选择是否前往。
+      // 用户主动前往设置后返回时，由 didChangeAppLifecycleState 的 resumed 复查并撤条。
       _setLocationBlocked(!granted);
       if (!granted) {
-        _logPermission('denied -> auto openAppSettings');
-        try {
-          await GeolocatorPlatform.instance.openAppSettings();
-        } catch (e) {
-          // 跳转失败不影响页面：引导条仍在，用户可手动点「打开设置」。
-          _logPermission('openAppSettings error=$e');
-        }
+        _logPermission('denied -> show in-page guidance only');
         return;
       }
       // 已授权 → 顺带取一次实时位置，让读数卡一进页就有经纬度/海拔。

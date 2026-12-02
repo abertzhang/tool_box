@@ -599,5 +599,11 @@
   "webLoadFailed": "Échec du chargement de la page",
   "@webLoadFailed": {
     "description": "webLoadFailed"
-  }
+  },
+  "permissionRationaleTitle": "Autorisation requise",
+  "permissionRationaleLocationBody": "Tool Box utilise votre position pour afficher le cap, les coordonnées et l''altitude sur la boussole, ainsi que l''heure locale de votre région dans l''horloge mondiale. Votre position reste sur votre appareil et n''est jamais téléversée.",
+  "permissionRationaleMicrophoneBody": "Tool Box utilise le microphone pour mesurer le niveau sonore ambiant en décibels. L''audio est traité sur votre appareil et n''est jamais enregistré ni téléversé.",
+  "permissionRationaleCameraBody": "Tool Box utilise le flash de l''appareil photo pour allumer et éteindre la lampe de poche. Aucune photo ni vidéo n''est prise.",
+  "permissionRationaleContinue": "Continuer",
+  "permissionRationaleNotNow": "Plus tard"
 }

@@ -1597,4 +1597,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get webLoadFailed => 'Échec du chargement de la page';
+
+  @override
+  String get permissionRationaleTitle => 'Autorisation requise';
+
+  @override
+  String get permissionRationaleLocationBody =>
+      'Tool Box utilise votre position pour afficher le cap, les coordonnées et l\'altitude sur la boussole, ainsi que l\'heure locale de votre région dans l\'horloge mondiale. Votre position reste sur votre appareil et n\'est jamais téléversée.';
+
+  @override
+  String get permissionRationaleMicrophoneBody =>
+      'Tool Box utilise le microphone pour mesurer le niveau sonore ambiant en décibels. L\'audio est traité sur votre appareil et n\'est jamais enregistré ni téléversé.';
+
+  @override
+  String get permissionRationaleCameraBody =>
+      'Tool Box utilise le flash de l\'appareil photo pour allumer et éteindre la lampe de poche. Aucune photo ni vidéo n\'est prise.';
+
+  @override
+  String get permissionRationaleContinue => 'Continuer';
+
+  @override
+  String get permissionRationaleNotNow => 'Plus tard';
 }

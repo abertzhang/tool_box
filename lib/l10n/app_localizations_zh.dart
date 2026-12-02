@@ -1553,4 +1553,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get webLoadFailed => '页面加载失败';
+
+  @override
+  String get permissionRationaleTitle => '需要权限';
+
+  @override
+  String get permissionRationaleLocationBody =>
+      'Tool Box 使用你的位置在指南针上显示方位、坐标和海拔，并在世界时钟里显示你所在地区的本地时间。位置信息仅保存在本机，不会上传。';
+
+  @override
+  String get permissionRationaleMicrophoneBody =>
+      'Tool Box 使用麦克风测量环境噪音的分贝值。声音仅在本机处理，不会录音或上传。';
+
+  @override
+  String get permissionRationaleCameraBody => 'Tool Box 使用相机闪光灯来开关手电筒。不会拍照或录像。';
+
+  @override
+  String get permissionRationaleContinue => '继续';
+
+  @override
+  String get permissionRationaleNotNow => '暂不';
 }

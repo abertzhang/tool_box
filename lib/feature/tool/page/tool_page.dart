@@ -33,6 +33,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:tool_box/common/ads/banner_ad_view.dart';
 import 'package:tool_box/common/analytics/app_track.dart';
 import 'package:tool_box/common/analytics/track_events.dart';
+import 'package:tool_box/common/dialog/permission_rationale_dialog.dart';
 import 'package:tool_box/common/provider/app_settings/free_usage_provider.dart';
 import 'package:tool_box/common/provider/theme/app_palette.dart';
 // 会员状态：读取 isMemberProvider 决定顶部状态条的「已购买 / 去购买」两种形态；
@@ -309,6 +310,16 @@ class ToolPage extends ConsumerWidget {
       // 「打开设置」这种针对性挽回入口。显式申请后状态是确定的。
       PermissionStatus camStatus = await Permission.camera.status;
       if (!camStatus.isGranted) {
+        // 系统授权框之前先弹 App 内说明：告知相机闪光灯仅用于手电筒，
+        // 由用户决定是否继续（Apple 5.1.1(iv) Next Steps）。
+        // 点「暂不」直接返回，不申请权限、也不跳设置页。
+        if (!context.mounted) return;
+        final bool proceed = await showPermissionRationaleDialog(
+          context,
+          kind: PermissionRationaleKind.camera,
+        );
+        if (!context.mounted) return;
+        if (!proceed) return;
         camStatus = await Permission.camera.request();
       }
       AppTrack.log(
@@ -323,16 +334,13 @@ class ToolPage extends ConsumerWidget {
         },
       );
       if (!camStatus.isGranted) {
-        // 被拒（含永久拒绝）：直接给出「打开设置」入口，不再去初始化相机
-        // （初始化必然再次失败，只会让用户多等一轮）。
+        // 被拒（含永久拒绝）：只给文字说明，不提供「打开设置」入口，也不去
+        // 初始化相机（初始化必然再次失败，只会让用户多等一轮）。
+        // Apple 5.1.1(iv)：用户拒绝权限后不得再引导其跳转系统设置。
         messenger.showSnackBar(
           SnackBar(
             content: Text(l10n.flashlightPermissionDenied),
             duration: const Duration(seconds: 4),
-            action: SnackBarAction(
-              label: l10n.commonOpenSettings,
-              onPressed: () => openAppSettings(),
-            ),
           ),
         );
         return;
